@@ -1,0 +1,327 @@
+/* Immersive mode. The live page's own layout is untouched; this file only turns
+   the five sections into full-screen panels and restyles menu and separators. */
+html,body{height:100%;overflow:hidden!important;overscroll-behavior:none;scroll-snap-type:none!important}
+body{position:fixed;inset:0;background-attachment:scroll;--page:linear-gradient(150deg,var(--bg) 0%,var(--bg-mid) 45%,var(--bg-deep) 100%)}
+.panel{position:absolute!important;inset:0;min-height:0!important;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  scroll-snap-align:none;scrollbar-width:none;visibility:hidden;z-index:1;justify-content:safe center;padding-top:calc(var(--nav-h) + 1.25rem);padding-bottom:1.25rem}
+.panel::-webkit-scrollbar{display:none}
+.panel:not(.active):not(.turning){opacity:0;pointer-events:none}   /* nothing of a closed section can show */
+.panel.active,.panel.turning{visibility:visible}
+.panel.active{z-index:2}
+/* While it turns, each panel carries the page colour, so every cube has a solid face. */
+.panel.turning{background:var(--page)}
+#px-layer{z-index:0}
+body[data-turning] #px-layer{z-index:3}   /* behind the text at rest, above the solid cube faces while turning */
+#hero{overflow-y:auto}
+@media(min-width:641px){@keyframes hero-hex-pulse{0%,100%{opacity:.45;filter:drop-shadow(0 0 6px rgba(0,230,118,.35))}45%,55%{opacity:1;filter:drop-shadow(0 0 14px rgba(0,230,118,.72))}}}
+#px-layer canvas{position:absolute;inset:0;width:100%;height:100%}
+.turn-shield{position:fixed;inset:0;z-index:180}
+
+/* No horizontal rules between menu, sections and footer */
+.panel + .panel::before{display:none}
+nav{border-bottom:0!important;background:linear-gradient(var(--bg) 72%,transparent)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+footer{position:absolute;left:0;right:0;bottom:0;border:0!important;box-shadow:none!important;background:none!important}
+footer::before,footer::after{display:none!important}
+
+/* Orbitron on everything you press; thin vertical separators in the menu */
+.nav-links,.subnav{gap:0!important}
+.nav-links a,.subnav button,.btn,.btn-chip,.link-btn{font-family:Orbitron,Outfit,sans-serif!important}
+.nav-links a{display:block;padding:.75rem 1.35rem;font-size:.74rem;font-weight:600;letter-spacing:.09em;position:relative}
+.nav-links li{position:relative}
+.nav-links li + li::before,.subnav button + button::before{content:'';position:absolute;left:0;top:50%;height:16px;width:1px;margin-top:-8px;background:rgba(0,230,118,.38)}
+.nav-links a[aria-current]{color:var(--accent);text-shadow:0 0 16px rgba(0,230,118,.7)}
+.btn{font-size:.74rem;font-weight:700}.btn-chip,.link-btn{font-size:.7rem!important;font-weight:600}
+.collab-box h2{font-family:Orbitron,Outfit,sans-serif}
+.short{display:none}.subnav{display:none}
+
+#projects .panel-inner{flex:1;min-height:0;display:flex;flex-direction:column}
+#projects #stackgraph:not(.listmode){--sg-min-h:340px;min-height:340px}
+#projects .panel-desc{margin-bottom:.5rem}
+@media(max-height:800px) and (min-width:760px){.tl-outer{margin-top:1.6rem}.tl-outer>.panel-label{margin-bottom:2.6rem}#projects .panel-label{display:none}.collab-box{padding:2.4rem 2rem}}
+
+@media(max-width:759px){
+  #projects .panel-desc{display:none}
+  #projects .panel-title{margin-bottom:.1rem}
+  #projects .panel-label{margin-bottom:.4rem}
+  #projects{justify-content:flex-start}
+  #projects #stackgraph.listmode{flex:none}
+}
+@media(max-width:640px){
+  :root{--nav-h:calc(54px + env(safe-area-inset-top,0px))}
+  nav{padding:env(safe-area-inset-top,0px) .6rem 0 .9rem!important;align-items:center}
+  nav .nav-brand-wrap{flex:none;display:flex;align-items:center;margin-right:.3rem}
+  nav .nav-links{flex:1;display:flex;align-items:center;margin:0;padding:0}
+  nav .nav-links li{flex:1 1 auto;display:flex;justify-content:center}
+  nav .nav-links a{display:flex;align-items:center;justify-content:center;height:48px;padding:0!important;font-size:.66rem!important;letter-spacing:.02em!important;line-height:1}
+  .full{display:none}.short{display:inline}
+  .panel{padding:calc(var(--nav-h) + .6rem) 1.25rem calc(.9rem + env(safe-area-inset-bottom,0px))!important;justify-content:safe center}
+  #hero .panel-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero .hero-role{margin-bottom:.6rem;letter-spacing:.14em}
+  .hero h1{font-size:2.35rem;margin-bottom:.8rem}
+  .hero .hero-bio{font-size:.92rem;line-height:1.5;margin-bottom:.55rem}
+  .hero .hero-degree{gap:.2rem;margin-bottom:1.1rem;align-items:center}
+  .hero .degree-line{gap:0;line-height:1.4;justify-content:center;flex-direction:column;align-items:center}
+  .hero .degree-inst{white-space:normal}
+  .hero .cta-row{margin-bottom:.8rem;flex-wrap:nowrap;gap:.6rem;justify-content:center}
+  .hero .btn{padding:.7rem .85rem;font-size:.68rem;letter-spacing:.04em;white-space:nowrap}
+  .hero .socials{display:flex!important;flex-wrap:nowrap;justify-content:center;gap:.35rem!important}
+  #mobile-hex-wrap{height:clamp(76px,16vh,160px)!important;margin-top:.4rem!important}
+  @keyframes mobile-hex-pulse{0%,100%{opacity:.5}50%{opacity:1}}   /* no animated blur: it costs frames */
+  #hero-hex-btn{filter:drop-shadow(0 0 9px rgba(0,230,118,.55))}
+  #research .panel-desc{margin-bottom:1.1rem}
+  footer{display:none!important}
+  .collab-box{padding:1.5rem 1.1rem}
+  .collab-box h2{font-size:1.4rem;line-height:1.3;margin-bottom:.8rem}
+  .collab-box>p{line-height:1.55;margin-bottom:.6rem}.collab-box>p:last-of-type{margin-bottom:1.1rem}
+  .collab-tags{margin-bottom:1.2rem}.collab-box .cta-row{margin-bottom:0}
+  /* About: three views, one screen each */
+  #about{justify-content:flex-start}
+  .subnav{display:flex;margin:.2rem 0 1.2rem}
+  .subnav button{flex:1;position:relative;background:none;border:0;color:var(--text-muted);font-size:.72rem;font-weight:600;min-height:44px;-webkit-tap-highlight-color:transparent}
+  .subnav button[aria-pressed=true]{color:var(--accent);text-shadow:0 0 16px rgba(0,230,118,.7)}
+  #about .about-grid{display:block}
+  #about .sub{display:none}
+  #about .sub.show{display:block;animation:subin .5s ease}
+  #about .tl-outer{margin-top:0}#about .tl-outer>.panel-label{text-align:left;margin-bottom:1rem}
+  @keyframes subin{from{opacity:0;transform:translateY(10px)}}
+}
+@media(prefers-reduced-motion:reduce){#about .sub.show{animation:none}}
+
+/* ── Background, float and phone performance ── */
+#px-layer .sheet{position:absolute;width:30px;top:0;height:100%;will-change:transform;animation:drift 80s linear infinite}
+#px-layer .sheet canvas{height:300%;will-change:transform;transform:translate3d(0,-33.3333%,0)}
+@keyframes drift{to{transform:translate3d(0,-100%,0)}}
+.panel.active:not(.turning):not(#projects):not(.still){animation:bob 7s infinite}
+@keyframes bob{0%{transform:translate3d(0,0,0);animation-timing-function:ease-out}25%{transform:translate3d(0,-4px,0);animation-timing-function:ease-in}50%{transform:translate3d(0,0,0);animation-timing-function:ease-out}75%{transform:translate3d(0,4px,0);animation-timing-function:ease-in}100%{transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.panel.active,#px-layer .sheet{animation:none!important}}
+.panel:not(.active):not(.turning) *{animation-play-state:paused!important}
+.panel.active:not(#projects)>.panel-inner{will-change:transform}
+@media(max-width:759px){   /* cards fade near the edges by their own opacity instead of a mask redrawn every frame */
+  #stackgraph .list,#stackgraph .wires{-webkit-mask-image:none;mask-image:none}
+  #stackgraph .project,#stackgraph .project.active{box-shadow:none}
+  #stackgraph .stage.moving .wire{transition:none}
+  #stackgraph .project{contain:layout paint}
+  #stackgraph .title{transform-origin:50% 0}
+}
+/* The old section's content melts away before the new one's arrives, so no residue is left */
+.cubes .panel.turning.active>*{animation:leave .75s .05s ease-in-out both!important}   /* the new page is on the cubes themselves as they turn over */
+@keyframes leave{to{opacity:0}}
+
+/* Icon-only links */
+.socials .social-link{font-size:0;gap:0;width:44px;height:44px;justify-content:center;border-radius:50%;color:var(--text-muted)}
+.socials .social-link svg{width:20px;height:20px}
+.socials{gap:.4rem}
+@media(min-width:641px){.socials{margin-left:-12px}}
+
+/* Graph / list switch sits top right in both views; all graph controls are outline only */
+#projects .panel-inner{position:relative}
+#viewmode{position:absolute;top:0;right:0;z-index:5}
+#viewmode,#stackgraph .controls button{background:transparent!important;border:1px solid var(--accent)!important;color:var(--accent)!important;border-radius:4px;box-shadow:none!important;font-family:Orbitron,Outfit,sans-serif!important;font-size:.68rem;font-weight:600;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#viewmode{min-width:84px;height:44px;padding:0 1rem}
+#stackgraph .controls button:disabled{opacity:.3}
+@media(hover:hover){#viewmode:hover,#stackgraph .controls button:not(:disabled):hover{background:rgba(0,230,118,.09)!important}}
+#stackgraph .stage.moving .project,#stackgraph .stage.moving .title{transition:none!important}
+#stackgraph .stage.moving .project{will-change:transform}
+#stackgraph.listmode .hud{display:none}
+@media(min-width:1040px){#research .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:641px) and (max-height:760px){#research .panel-desc{margin-bottom:1rem}#research .card{padding:1.1rem 1.2rem}.rcard .card-footer{min-height:6.4rem}.rcard .rcard-author{min-height:0}}
+.panel:not(#projects)>.panel-inner{flex-shrink:0}
+@media(max-width:640px) and (max-height:620px){.hero .hero-bio{font-size:.84rem;line-height:1.42}.hero h1{font-size:2rem;margin-bottom:.5rem}.hero .hero-degree{margin-bottom:.7rem}.hero .degree-inst{font-size:.68rem}.hero .cta-row{margin-bottom:.4rem}#mobile-hex-wrap{height:64px!important;margin-top:0!important}}
+
+/* ── Alignment ── */
+/* Research: every card shares the same rows, so titles, bylines, text and links line up */
+@media(min-width:641px){
+  #research .grid{row-gap:.5rem}
+  #research .rcard{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:.5rem 0;align-content:start}
+  #research .rcard h3{min-height:0}
+  #research .rcard .card-footer{min-height:0}
+}
+@media(min-width:641px) and (max-width:1039px){#research .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#research .rcard:nth-child(n+3){margin-top:.7rem}}
+@media(max-width:640px){
+  #research .carousel-nav{display:flex;justify-content:space-between;align-items:center}
+  #research .carousel-dots{order:1}#res-next{order:2}
+  #research .rcard{min-height:25rem}#research .rcard h3,#research .rcard .card-actions,#research .rcard .card-footer{min-height:0}
+  #research .rcard .rcard-author:empty{display:none}
+  #research .rcard .card-footer{margin-top:auto}
+  /* About: tabs stay on top, the chosen view sits in the middle of what is left */
+  #about .panel-inner{flex:1 0 auto!important;display:flex;flex-direction:column}
+  #about .about-grid:has(.sub.show),#about .tl-outer.show{margin-block:auto!important}
+  #about .about-grid:not(:has(.sub.show)){display:none}
+}
+@media(min-width:641px) and (max-height:760px){#research .panel-label{display:none}#research .panel-desc{margin-bottom:.8rem}#research .rcard{gap:.3rem 0;padding:.9rem 1.1rem}#research .rcard .card-actions{min-height:3.6rem}#research .rcard .card-footer{margin-top:0}}
+/* Projects list: equal boxes in even rows, clear of the heading */
+#stackgraph.listmode{margin-top:1rem}
+@media(min-width:760px){
+  #stackgraph.listmode .mobile{display:grid!important;grid-template-columns:1fr 1fr;gap:22px;columns:auto;padding-top:0}
+  #stackgraph .mobile article.lcard{margin:0;display:flex;flex-direction:column}
+  #stackgraph.listmode .mobile article .actions{margin-top:auto;padding-top:14px}
+  #stackgraph .mobile article.lcard:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}
+}
+#stackgraph .ltags{justify-content:center}
+@media(max-width:759px){   /* cards are cut off cleanly before the column names and the status line */
+  #stackgraph .list{top:calc(var(--sg-top) - 12px);bottom:calc(var(--sg-bottom) - 12px);overflow:hidden}
+  #stackgraph .list .project{margin-top:calc(12px - var(--sg-top))}
+  /* the cut edge melts into the page colour: two small fixed strips, not a mask */
+  #stackgraph .list::before,#stackgraph .list::after{content:'';position:absolute;left:25%;right:25%;height:38px;z-index:1;pointer-events:none}
+  #stackgraph .list::before{top:0;background:linear-gradient(rgb(11,15,68) 15%,rgba(11,15,68,0))}
+  #stackgraph .list::after{bottom:0;background:linear-gradient(rgba(19,12,87,0),rgb(19,12,87) 85%)}
+  #stackgraph .project.active{z-index:2}
+  #stackgraph .status{flex:1;min-width:0;line-height:1.5}
+  #stackgraph .hud{gap:12px}
+  #stackgraph #back{white-space:nowrap}
+}
+
+/* ── one header line on every page, and pages that use the room they have ── */
+:root{--text-muted:rgba(0,230,118,.76);--text-faint:rgba(0,230,118,.58)}
+.head{display:flex;align-items:baseline;gap:.4rem 1.6rem;margin-bottom:1.4rem}
+.head .panel-title{margin:0!important;white-space:nowrap}
+.head .panel-desc{margin:0!important;max-width:none;line-height:1.4}
+.head>:last-child{margin-left:auto}
+.panel-inner>.panel-label,.about-text>.panel-label{display:none}
+#viewmode,#viewmode:hover{position:static;border:0!important;background:none!important;min-width:0;height:auto;padding:.8rem 0 .8rem 1rem;margin-block:-.8rem;font-size:.82rem;letter-spacing:.06em;white-space:nowrap}
+#viewmode:hover{text-shadow:0 0 16px rgba(0,230,118,.7)}
+#projects .head{margin-bottom:.7rem}
+#projects #stackgraph.listmode{margin-top:1.2rem}
+
+@media(min-width:760px){
+  #projects,#research,#about{justify-content:flex-start}
+  #research .panel-inner,#about .panel-inner{flex:1 0 auto!important;display:flex;flex-direction:column}
+  #research .carousel{margin-block:auto}
+  #about .head .subnav{display:none}
+  #about .about-grid{margin-block:auto}
+  #about .tl-outer{margin:auto 0 4.6rem}
+  #stackgraph.embedded{--sg-top:66px;--sg-bottom:58px;--sg-label-top:30px;--sg-fade:44px}
+  #stackgraph.embedded .hud{bottom:0}
+}
+@media(min-width:1000px){
+  .tl-desc{font-size:.7rem}
+  .tl-name{font-size:.74rem}.tl-yr{font-size:.68rem}.tl-now-date{font-size:.66rem}
+  .tl-outer>.panel-label{margin-bottom:4rem!important;font-size:.76rem}
+}
+@media(min-width:1200px){
+  #stackgraph .project .year{font-size:13px}
+  #stackgraph .title{font-size:14px}#stackgraph .project.active .title{font-size:21px}
+  #stackgraph .project .body{font-size:17px}
+  #stackgraph .cap{font-size:16px;max-width:270px}#stackgraph .cap.selected{font-size:17px}
+  #stackgraph .cap.group{font-size:15px}
+  #stackgraph .column-label{font-size:11px;color:#7f90ab}
+  #stackgraph .action{font-size:11px;padding:10px 14px}
+  #stackgraph .status{font-size:11px}#stackgraph .hint{font-size:13px}
+  #stackgraph .mobile p{font-size:16px}#stackgraph .mobile h2{font-size:16px}
+}
+@media(min-width:1200px) and (min-height:780px){
+  .about-text p:not(.panel-label){font-size:clamp(1.2rem,1.5vw,1.75rem);line-height:1.72;margin-bottom:1.2rem}
+  .about-text p:last-child{margin-bottom:0}
+  .skills-block h4{font-size:.76rem}.chip{font-size:.9rem;padding:.34rem .8rem}.chip-row{gap:.55rem}
+  #research .rcard h3{font-size:clamp(1.02rem,1.15vw,1.3rem)}
+  #research .rcard>p:not(.rcard-author):not(.card-byline){font-size:clamp(.92rem,1.02vw,1.15rem)}
+  #research .rcard{padding:1.8rem 1.6rem;gap:.9rem 0}
+  .collab-box>p{font-size:1.08rem;max-width:620px}.ctag{font-size:.9rem;padding:.4rem .95rem}
+}
+@media(max-width:759px){
+  .head{align-items:center;min-height:44px;margin-bottom:.9rem;gap:.8rem}
+  .head .panel-title{font-size:1.5rem;line-height:44px}
+  .head .panel-desc{display:none}
+  #viewmode,#viewmode:hover{font-size:.76rem}
+  #projects{padding-inline:.5rem!important}#projects .head,#projects .mobile{padding-inline:.75rem!important}
+  #stackgraph.embedded{--sg-top:38px;--sg-bottom:56px;--sg-label-top:8px}
+  #stackgraph .hud{padding:0 .75rem!important;bottom:0!important}
+  #stackgraph .project{padding:0 10px}
+  #stackgraph .project .title{font-size:10px}#stackgraph .project.active .title{font-size:13px}
+  #stackgraph .project .year{font-size:10px}
+  #stackgraph .project .body{font-size:13px;line-height:1.45}
+  #stackgraph .cap{font-size:10.5px;max-width:84px;color:#b4bfd2}#stackgraph .cap.selected{font-size:11px}
+  #stackgraph .cap.group{font-size:9.5px;letter-spacing:.2px}
+  #stackgraph .column-label{font-size:8px;letter-spacing:.8px;color:#8595b0}
+  #stackgraph .action{font-size:9px;padding:8px 9px}
+  #stackgraph .status{font-size:9px}
+}
+@media(max-width:640px){
+  .panel{justify-content:flex-start}
+  #hero,#collaborate{justify-content:safe center!important}
+  #research .panel-inner,#about .panel-inner{flex:1 0 auto!important;display:flex;flex-direction:column}
+  /* Research: the arrows share the title line and the card fills the page */
+  .head .carousel-nav{margin-bottom:0!important;gap:.7rem}.carousel-btn{width:44px;height:44px;border-color:transparent;background:none}#res-next{margin-right:-14px}
+  #research .carousel,#research .grid{flex:1;display:flex;flex-direction:column}
+  #research .rcard:not([style*="none"]){flex:1}
+  #research .rcard{min-height:0;padding:1.4rem 1.25rem}
+  #research .rcard h3{font-size:clamp(1.05rem,2.7vh,1.3rem);line-height:1.35}
+  #research .rcard>p:not(.rcard-author):not(.card-byline){font-size:clamp(.92rem,2.45vh,1.12rem);line-height:1.65}
+  #research .rcard .rcard-author{font-size:.88rem}
+  /* About: profile and experience, both starting right under the title */
+  .subnav{margin:0 0 0 auto}.subnav button{flex:none;padding:0 .7rem;font-size:.68rem}.subnav button:last-child{padding-right:0}
+  #about .about-grid.show{display:flex!important;flex:1;flex-direction:column;justify-content:space-between;gap:.8rem;margin:0!important}
+  #about .about-grid:not(.show){display:none!important}
+  .about-text p:not(.panel-label){font-size:clamp(.86rem,2.1vh,1.06rem);line-height:1.55;margin-bottom:.6rem}
+  .skills-block h4{font-size:.68rem;margin-bottom:.45rem}
+  .chip{font-size:clamp(.72rem,1.75vh,.84rem);padding:.2rem .42rem}.chip-row{gap:.34rem;margin-bottom:.7rem}.skills-block .chip-row:last-child{margin-bottom:0}
+  #about .tl-outer.show{flex:1;display:flex!important;flex-direction:column;margin:0!important}
+  #about .tl-outer>.panel-label{display:none}
+  #about .tl-items{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .tl-name{font-size:.86rem}.tl-yr{font-size:.76rem}.tl-desc{font-size:.8rem;line-height:1.4}
+  .collab-box .cta-row{flex-wrap:nowrap;gap:.5rem}.collab-box .btn-chip{padding-inline:.75rem;white-space:nowrap;font-size:.62rem!important}
+  .hero .hero-bio{font-size:1rem}.hero .degree-line{font-size:.82rem}
+}
+@media(min-width:760px) and (max-height:760px){
+  .head{margin-bottom:.8rem}#about .tl-outer{margin-bottom:4.4rem}.tl-outer>.panel-label{margin-bottom:4rem!important}
+  .chip-row{margin-bottom:.8rem}.about-text p:not(.panel-label){font-size:1rem;line-height:1.6}
+}
+@media(max-width:759px){#projects .head{margin-bottom:.1rem}}
+
+/* Timeline: current roles are filled, and today glows, on every screen */
+.tl-item.present .tl-dot,.tl-dot.tl-dot-now{background:var(--accent)}
+@media(max-width:640px){
+  .tl-items .tl-now{display:flex;position:static;flex-direction:row;align-items:center;gap:.65rem;margin-left:-1.5rem;padding:.55rem 0 .2rem}
+  .tl-now .tl-dot{margin-top:0}.tl-now-date{font-size:.86rem;color:var(--accent)}
+}
+@media(min-width:1600px) and (min-height:780px){.tl-name{font-size:.88rem}.tl-yr,.tl-desc,.tl-now-date{font-size:.8rem}}
+
+/* ── About fills its page; the phone's landing page is spread in clear groups ── */
+.dev{display:block}
+#about .about-grid{--t:1;--s:1;align-items:stretch}
+#about .chip{display:inline-block}
+#about .about-text,#about .skills-block{display:flex;flex-direction:column;justify-content:space-between}
+#about .about-grid.measure{align-items:start}
+#about .about-grid .about-text p:not(.panel-label){font-size:calc(1rem*var(--t));line-height:var(--lh,1.6);margin-bottom:calc(1.1rem*var(--t))}
+#about .about-grid .about-text p:last-child{margin-bottom:0}
+#about .skills-block h4{font-size:calc(.74rem*var(--s));margin-bottom:calc(.6rem*var(--s))}
+#about .skills-block .chip{font-size:calc(.88rem*var(--s));padding:calc(.3rem*var(--s)) calc(.72rem*var(--s))}
+#about .skills-block .chip-row{gap:calc(.5rem*var(--s));margin-bottom:calc(1.25rem*var(--s))}
+#about .skills-block .chip-row:last-child{margin-bottom:0}
+@media(max-width:640px){
+  #about .about-grid .about-text p:not(.panel-label){line-height:1.5;margin-bottom:calc(.7rem*var(--t))}
+  #about .skills-block .chip{font-size:calc(.84rem*var(--s));padding:calc(.24rem*var(--s)) calc(.5rem*var(--s))}
+  #about .skills-block .chip-row{gap:calc(.4rem*var(--s));margin-bottom:calc(.8rem*var(--s))}
+  #about .about-grid.show{flex:none;gap:14px}
+  #hero{justify-content:flex-start!important}
+  #hero .panel-inner.hero{flex:1 0 auto!important;width:100%}
+  #hero .panel-inner>*{margin-block:0!important}
+  #hero h1{font-size:min(11.6vw,7.4vh);margin-top:1.3vh!important}
+  #hero .hero-role{font-size:min(3.15vw,.82rem);margin-top:auto!important}
+  #hero .hero-bio{font-size:min(3.95vw,2.2vh);line-height:1.5;text-wrap:balance;margin-top:auto!important}
+  #hero .devh{display:block;font-size:min(3.15vw,1.8vh);letter-spacing:.08em;color:var(--text-faint)}
+  #hero .dev{font-size:min(3.6vw,2.05vh);line-height:1.42;text-wrap:balance;margin-top:.9vh}
+  #hero .hero-degree{margin-top:auto!important;gap:1.2vh}
+  #hero .degree-line{font-size:min(3.5vw,1.95vh);color:var(--text-muted)}#hero .degree-inst{font-size:min(3vw,1.7vh);text-wrap:balance}
+  #hero .cta-row{margin-top:auto!important}
+  #hero .socials{margin-top:1.4vh!important}
+  #hero .panel-inner>#mobile-hex-wrap{height:56px!important;margin-block:auto!important}
+  #hero .cta-row{margin-top:0!important}
+  #hero .socials{margin-top:2.2vh!important;margin-bottom:auto!important}
+  #about .about-text p:not(.panel-label){text-align:justify;text-wrap:pretty;-webkit-hyphens:auto;hyphens:auto}
+}
+@media(max-width:640px) and (max-height:620px){#hero .btn{padding:.55rem .8rem}#hero .socials{margin-top:1vh!important}#hero .panel-inner>#mobile-hex-wrap{height:48px!important}#hero h1{font-size:min(10.4vw,7.4vh)}}
+@media(min-width:641px){
+  #about .about-grid{align-items:start}
+  #about .about-grid .about-text{justify-content:flex-start}
+  #about .about-grid .about-text p:not(.panel-label){font-size:calc(clamp(1.05rem,1.15vw,1.35rem)*var(--t));line-height:1.7}
+}
+@media(min-width:760px){
+  #about .tl-outer{margin-top:clamp(1.6rem,5.5vh,3.6rem)}   /* the timeline follows the content instead of sinking to the bottom */
+  #about .about-grid{margin-top:clamp(.3rem,4.5vh,3rem);margin-bottom:0}
+}
+@media(min-width:1200px){   /* the graph reaches into the side margins, so its outer columns sit wide of the card */
+  #stackgraph.embedded:not(.listmode){margin-inline:-48px}
+  #stackgraph.embedded:not(.listmode) .hud{padding-inline:48px}
+}
+@media(min-width:760px) and (max-height:760px){#stackgraph.embedded{--sg-top:46px;--sg-label-top:12px;--sg-fade:30px}#about .tl-outer{margin-top:1.3rem}}

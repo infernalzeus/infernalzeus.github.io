@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Yash Kumar — InfernalZeus</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Orbitron:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Orbitron:wght@400;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/stack-graph/stack-graph.css?v=20">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Orbitron:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Orbitron:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/stack-graph/stack-graph.css?v=21">
   <style>
     :root {
       --bg:         #080c28;
@@ -1231,6 +1231,8 @@
       margin-top: 0.75rem;
     }
   </style>
+<link rel="stylesheet" href="assets/immersive/immersive.css?v=21">
+<noscript><style>html,body{overflow:auto!important;position:static!important}.panel{position:static!important;visibility:visible!important;opacity:1!important;height:auto!important}</style></noscript>
 </head>
 <body>
 
@@ -1248,7 +1250,7 @@
     <li><a href="#projects">Projects</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#collaborate">Collaborate</a></li>
+    <li><a href="#collaborate" aria-label="Collaborate"><span class="full">Collaborate</span><span class="short">Collab</span></a></li>
   </ul>
 </nav>
 
@@ -1263,9 +1265,9 @@
       Building versatile systems at the intersection of machine learning, clinical data, and software engineering.
     </p>
     <p class="hero-bio">
-      Currently developing:
-      <br> Clinical Research via Natural Language Processing at Kent &amp; Medway NHS
-      <br> Circadian rhythm analysis at Kent &amp; Medway Medical School
+      <span class="devh">Currently developing:</span>
+      <span class="dev">Clinical Research via Natural Language Processing at Kent &amp; Medway NHS</span>
+      <span class="dev">Circadian rhythm analysis at Kent &amp; Medway Medical School</span>
       
     </p>
     <div class="hero-degree">
@@ -1328,7 +1330,7 @@
         <polygon points="23,2 44,14 44,38 23,50 2,38 2,14"
                  fill="rgba(0,230,118,0.08)" stroke="rgba(0,230,118,0.78)" stroke-width="1.4"/>
         <g transform="translate(23,26)">
-          <path d="M3,-15 L-10,4 L-2,4 L-5,15 L10,-2 L2,-2 Z"
+          <path d="M2.6,-15 L-6.4,2.4 L-0.9,2.4 L-3.6,15 L6.4,-1.6 L0.9,-1.6 Z"
                 fill="rgba(0,230,118,0.90)"/>
         </g>
       </svg>
@@ -1448,12 +1450,13 @@
 <!-- ─── ABOUT PANEL ───────────────────────────────────── -->
 <section class="panel" id="about">
   <div class="panel-inner">
+    <div class="subnav"><button id="sub-me" type="button">PROFILE</button><button id="sub-work" type="button">EXPERIENCE</button></div>
     <div class="about-grid">
       <div class="about-text">
         <p class="panel-label">Background</p>
         <h2 class="panel-title">About Me</h2>
         <p>I'm a <span class="em">Research Informatics Associate </span>  at Kent and Medway NHS Trust, building NLP systems for clinical research: handling Data Architecture and Governance.</p>
-        <p>I'm also an <span class="em">Honorary Researcher </span>  at Kent and Medway Medical School, supporting on the CHIP-D project: developing the software pipeline for circadian rest-activity analysis.</p>
+        <p>I'm also an <span class="em">Honorary Researcher </span>  at Kent and Medway Medical School, supporting on the <span style="white-space:nowrap">CHIP-D</span> project: developing the software pipeline for circadian rest-activity analysis.</p>
       </div>
       <div class="skills-block">
         <h4>Languages</h4>
@@ -1654,6 +1657,7 @@
   window._fireDesktopJolt = fireJolt;
 
   function frame() {
+    if (innerWidth <= 640 || !hero.classList.contains('active')) { requestAnimationFrame(frame); return; }
     ctx.clearRect(0, 0, W, H);
 
     const rightEdge = W * 0.42;
@@ -1918,14 +1922,13 @@
     todayEl.textContent = _mo[_d.getMonth()] + ' ' + _d.getFullYear();
   }
 
-  /* Initial build */
-  buildShapes();
+
 
   /* Rebuild on resize/zoom so shapes stay flush with the viewport edge at any zoom level */
   var _resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(buildShapes, 150);
+    
   });
 
   var lastTs = null;
@@ -1957,7 +1960,6 @@
     requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
 })();
 </script>
 
@@ -2085,7 +2087,7 @@ function _fireHexButtonSparks() {
 
   var ctx     = canvas.getContext('2d');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var dpr     = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr     = Math.min(window.devicePixelRatio || 1, 1.5);
 
   var HEX_R  = 22;
   var HEX_RD = 20;                       /* triangle side = hex radius */
@@ -2226,10 +2228,11 @@ function _fireHexButtonSparks() {
     render(now);
 
     if (jolts.length || finger.down || finger.a > 0.01) raf = requestAnimationFrame(frame);
-    else lastTs = 0;
+    else { lastTs = 0; canvas.style.visibility = 'hidden'; }
   }
 
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  canvas.style.visibility = 'hidden';
+  function kick() { canvas.style.visibility = ''; if (!raf) raf = requestAnimationFrame(frame); }
 
   window._fireMobileJolt = function () {
     if (reduced.matches) return;
@@ -2246,11 +2249,16 @@ function _fireHexButtonSparks() {
   }
   hero.addEventListener('pointerdown', function (e) {
     if (reduced.matches || e.target.closest('a, button')) return;
-    setup(); track(e); finger.down = true; kick();
+    track(e); fx0 = e.clientX; fy0 = e.clientY; clearTimeout(rest);
+    rest = setTimeout(function () { finger.down = true; kick(); }, 160);
   });
-  hero.addEventListener('pointermove', function (e) { if (finger.down) track(e); });
+  var rest = 0, fx0 = 0, fy0 = 0;
+  hero.addEventListener('pointermove', function (e) {
+    if (Math.abs(e.clientX - fx0) + Math.abs(e.clientY - fy0) < 9) return;
+    clearTimeout(rest); if (finger.down) { finger.down = false; finger.a = Math.min(finger.a, .15); }
+  });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
-    hero.addEventListener(ev, function () { if (finger.down) { finger.down = false; kick(); } });
+    hero.addEventListener(ev, function () { clearTimeout(rest); if (finger.down) { finger.down = false; kick(); } });
   });
 
   setup();
@@ -2292,7 +2300,7 @@ function _fireHexButtonSparks() {
     function perPage() {
       var w = grid.clientWidth;
       if (w >= 900) return 5;
-      if (w >= 600) return 3;
+      if (w >= 600) return 5;
       if (w >= 400) return 2;
       return 1;
     }
@@ -2679,7 +2687,9 @@ function _fireHexButtonSparks() {
   checkHash();
 })();
 </script>
-<script src="assets/stack-graph/stack-graph.js?v=20"></script>
+<script src="assets/stack-graph/stack-graph.js?v=21"></script>
+<script src="assets/immersive/cubes.js?v=21"></script>
+<script src="assets/immersive/immersive.js?v=21"></script>
 </body>
 </html>
 
